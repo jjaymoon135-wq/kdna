@@ -25086,5 +25086,53 @@
   "starred": true,
   "category": "funding",
   "first_seen": "2026-12-03T05:09:56.989254+00:00"
+ },
+ {
+  "title": "Alphachips, Inc. announced that it expects to receive KRW 18 billion in funding from Life Asset Management, Eugene Investment & Securities Co.,Ltd and other investors.",
+  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNaEdxeTVlNjdkSEI3TE9pd2MzWWtfank0clFnWW5uNEZOeDd0TTZjS3g1Ymd0UWN2Q3hhRG5iY2J1RzhTYXFyU3l2U2VaWXFqbDNJZjk1MXg3aEZid010QlFEQ1psVXZLZ01iREpEYXNsVTNETjg3Q3pzNHBRcTRsZldWV2xqVGVvQzAyMExUY3hBa3laU0JfS0lOendPZDZKTFdGalVRTjVfa2QzWVZtLVpaajlwc0t5S0hvUlVBb3NhMEZTRXNxZEtUZ19CYlJrajZsanR4Y3o3eUZQWGJOamZ5MU5xZw?oc=5",
+  "source": "marketscreener.com",
+  "published": "2026-12-03T08:36:01+00:00",
+  "lang": "en",
+  "query": "Alphachips US",
+  "en": "Alphachips expects 18 billion won in funding from Life Asset Management, Eugene Investment & Securities and others",
+  "ko": "알파칩스, 180억원 투자 유치 예정",
+  "sector_key": "semiconductor",
+  "sector_label": "Semiconductor",
+  "priority": "primary",
+  "starred": true,
+  "category": "funding",
+  "first_seen": "2026-12-03T16:44:44.250550+00:00"
+ },
+ {
+  "title": "계양전기, 美 법인 설립에 53억 출자…전장사업 고객사 확대",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFByOXV5MkhJU1NuM3ZhSlc2b0N6MnBsV1gtRG1KS1VLNkRPLU5xcW03WjMzX3g4MDZJLWtuWm92eHB3allTR1JsTTVGdk91U1ZHVnJKN281VDRkX0xVX0JackkyTGYwRm8wVkZzNdIBbEFVX3lxTFByOXV5MkhJU1NuM3ZhSlc2b0N6MnBsV1gtRG1KS1VLNkRPLU5xcW03WjMzX3g4MDZJLWtuWm92eHB3allTR1JsTTVGdk91U1ZHVnJKN281VDRkX0xVX0JackkyTGYwRm8wVkZzNQ?oc=5",
+  "source": "블로터",
+  "published": "2026-12-03T08:31:24+00:00",
+  "lang": "ko",
+  "query": "자동차 부품 미국 법인 설립",
+  "en": "Gyeyang Electric invests 5.3 billion won to set up US subsidiary, expanding auto electronics clients",
+  "ko": "계양전기, 美 법인 설립에 53억 출자",
+  "sector_key": "auto",
+  "sector_label": "Auto Parts",
+  "priority": "primary",
+  "starred": false,
+  "category": "supplier",
+  "first_seen": "2026-12-03T16:44:44.250550+00:00"
+ },
+ {
+  "title": "[장외시황] 원프레딕트, 코스닥 상장 예비심사 청구",
+  "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyR3Y2VkZ6UGxVeXhsRHFoREJnNDZBQy1OWXB6X2RhUy1URldSX0ZzSEV2VF9xdW02b3JiTENqNDg0NGpseXIzN2J2VmFBTVYxcllFaA?oc=5",
+  "source": "이투데이",
+  "published": "2026-12-03T06:50:00+00:00",
+  "lang": "ko",
+  "query": "코스닥 상장 예비심사",
+  "en": "Onepredict files preliminary KOSDAQ listing review request",
+  "ko": "원프레딕트, 코스닥 상장 예비심사 청구",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "ipo",
+  "first_seen": "2026-12-03T16:44:44.250550+00:00"
  }
 ]
