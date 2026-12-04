@@ -25246,5 +25246,53 @@
   "starred": false,
   "category": "supplier",
   "first_seen": "2026-12-04T06:03:41.394354+00:00"
+ },
+ {
+  "title": "포트로직스, 물류 데이터를 무역금융의 근거로…글로벌 팁스 50억원 확보",
+  "link": "https://www.venturesquare.net/1134265/",
+  "source": "벤처스퀘어",
+  "published": "2026-12-04T13:26:50+00:00",
+  "lang": "ko",
+  "query": "rss",
+  "en": "PortLogics secures 5 billion won in Global TIPS funding, using logistics data for trade finance",
+  "ko": "포트로직스, 글로벌 팁스 50억원 확보",
+  "sector_key": "finance",
+  "sector_label": "Finance",
+  "priority": "secondary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-04T22:07:38.448696+00:00"
+ },
+ {
+  "title": "파도로 AI 돌리는 판탈라사, 2억5천만 달러 시리즈B 플러스 투자유치",
+  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE93UzhLNVI0MlNMUUlyNFh3clRQTkF3bFJBdnFadmlmckN6eTJyTkxwbTdtSnNqdnpuNkJjYUxmUF9yNmxuWkI4TFBWLUMyZ1U?oc=5",
+  "source": "와우테일",
+  "published": "2026-12-04T09:35:44+00:00",
+  "lang": "ko",
+  "query": "AI 스타트업 시리즈 투자",
+  "en": "Wave-powered AI firm Fantalasa raises $250M in Series B-plus funding",
+  "ko": "판탈라사, 2.5억 달러 시리즈B 플러스 투자유치",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-04T22:07:38.448696+00:00"
+ },
+ {
+  "title": "플랜엑스, 실리콘밸리 VC 등서 프리A 투자 유치…반도체 유리기판 3D 계측 겨냥",
+  "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5scENFOXliNEx3cXJTbF9YbHNGZ2NmZkpfbGJGSVBPSzFGekpTS0YtaXpOVm9lei1LQ0p0WUxBTWEyT3RYNzZIVg?oc=5",
+  "source": "플래텀(Platum)",
+  "published": "2026-12-03T01:07:08+00:00",
+  "lang": "ko",
+  "query": "반도체 스타트업 투자 유치",
+  "en": "PlanX Raises Pre-Series A from Silicon Valley VCs for Glass Substrate 3D Metrology",
+  "ko": "플랜엑스, 실리콘밸리 VC서 프리A 투자 유치",
+  "sector_key": "semiconductor",
+  "sector_label": "Semiconductor",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-04T22:07:38.448696+00:00"
  }
 ]
