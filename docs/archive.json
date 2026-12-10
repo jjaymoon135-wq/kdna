@@ -25950,5 +25950,53 @@
   "starred": false,
   "category": "funding",
   "first_seen": "2026-12-10T05:09:45.117508+00:00"
+ },
+ {
+  "title": "스케일아시아벤처스, 4500만달러 AI 펀드 결성…실리콘밸리와 한·일 산업 자본 잇는다",
+  "link": "https://www.venturesquare.net/1135723/",
+  "source": "벤처스퀘어",
+  "published": "2026-12-10T13:16:15+00:00",
+  "lang": "ko",
+  "query": "rss",
+  "en": "Scale Asia Ventures forms $45M AI fund, bridging Silicon Valley and Korea-Japan industrial capital",
+  "ko": "스케일아시아벤처스, 4500만달러 AI 펀드 결성",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-10T21:01:01.530242+00:00"
+ },
+ {
+  "title": "월드 메카닉스, 3,000만달러 프리시드 투자유치…피지컬 AI의 블랙박스 연다",
+  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5FVnliUEdmcGpXUnVpQmFuRGYwMEFKRHltellYeU9nT3N6LUdNWnRCUVRlWXppa1dGTFVuYkZ0d2Z0N0lDOXlsel9uLTJoeVE?oc=5",
+  "source": "와우테일",
+  "published": "2026-12-10T08:13:34+00:00",
+  "lang": "ko",
+  "query": "로보틱스 투자",
+  "en": "World Mechanics raises $30M pre-seed to open physical AI's black box",
+  "ko": "월드 메카닉스, 3,000만달러 프리시드 투자유치",
+  "sector_key": "robotics",
+  "sector_label": "Robotics",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-10T21:01:01.530242+00:00"
+ },
+ {
+  "title": "빅웨이브로보틱스, 디트로이트 거점으로 美 공략 본격화",
+  "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9QV0ZYalRwTzg3N1g1dTRhVlVuNDZUZzBGQzFaOVM1eHZheXBNMXZ3ZU5ZelR2TnpfMTIwYWtsTl9iZ01WLWlBUzdXQWRNcFM1b25lZlln?oc=5",
+  "source": "지디넷코리아",
+  "published": "2026-12-10T06:31:40+00:00",
+  "lang": "ko",
+  "query": "한국 기업 디트로이트 미시간",
+  "en": "Big Wave Robotics launches full US push with Detroit base",
+  "ko": "빅웨이브로보틱스, 디트로이트 거점 美 공략 본격화",
+  "sector_key": "robotics",
+  "sector_label": "Robotics",
+  "priority": "primary",
+  "starred": false,
+  "category": "us_expansion",
+  "first_seen": "2026-12-10T21:01:01.530242+00:00"
  }
 ]
