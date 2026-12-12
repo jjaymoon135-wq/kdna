@@ -26110,5 +26110,53 @@
   "starred": false,
   "category": "ipo",
   "first_seen": "2026-12-11T22:04:19.846742+00:00"
+ },
+ {
+  "title": "다산제약, 연내 코스닥 상장 접어…글로벌 사업 실적 없인 제값 못 받아",
+  "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1MZl9oSGdCRnZfc2lxWE4weXBWb3ZXTThzT0hHRDhCQTllNGFsRWpJZm9KRUE1czNfQ0xsSmNUVWEtVHVzRFotamtNandKSmlaaVdPZWdn?oc=5",
+  "source": "바이오북미디어",
+  "published": "2026-12-12T01:07:00+00:00",
+  "lang": "ko",
+  "query": "코스닥 상장 예비심사",
+  "en": "Dasan Pharm pursues KOSDAQ listing within this year",
+  "ko": "다산제약, 연내 코스닥 상장 추진",
+  "sector_key": "bio",
+  "sector_label": "Bio",
+  "priority": "secondary",
+  "starred": false,
+  "category": "ipo",
+  "first_seen": "2026-12-12T07:10:38.994279+00:00"
+ },
+ {
+  "title": "[이번주투자] 코넥티브 100억‧어사이드는 80억 시드 확보했다",
+  "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBDNTI1SUJzOVkwNFc5d21kVnBXaTY4bUJZbmxVSUJBcmFGemN0eWVySktUcGFoeEx4eGFiaVZGLXRsMkFjQ0NqcGFpSHVSSmJQRy1WdC1xMA?oc=5",
+  "source": "스타트업레시피",
+  "published": "2026-12-12T01:00:00+00:00",
+  "lang": "ko",
+  "query": "스타트업 투자 유치 시리즈",
+  "en": "Connective secures 10 billion won in investment",
+  "ko": "코넥티브 100억원 투자 확보",
+  "sector_key": "other",
+  "sector_label": "Other",
+  "priority": "secondary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-12T07:10:38.994279+00:00"
+ },
+ {
+  "title": "뇌 신호 해독 AI 카온, 스텔스 해제…2억6,500만 달러 투자유치",
+  "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fVEFhcWswMnppby1SYnpwVlJjb1JwR2ZQM3JseU5Ra0kwZWViT1d5SjhsWEY3MFBPVUNLYTBNbUs3ZHAzV2FFTG5kT0xSV3M?oc=5",
+  "source": "와우테일",
+  "published": "2026-12-11T22:41:48+00:00",
+  "lang": "ko",
+  "query": "AI 스타트업 시리즈 투자",
+  "en": "Brain-signal AI firm CAON exits stealth after $265M funding",
+  "ko": "뇌 신호 AI 카온, 2억6,500만 달러 투자유치",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-12T07:10:38.994279+00:00"
  }
 ]
