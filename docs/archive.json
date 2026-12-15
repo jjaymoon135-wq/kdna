@@ -26446,5 +26446,53 @@
   "starred": false,
   "category": "funding",
   "first_seen": "2026-12-14T22:50:21.079074+00:00"
+ },
+ {
+  "title": "Logistics AI Startup OliveLabs Raises Seed Funding from Kakao Ventures and Bass Ventures",
+  "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE4tMldPR1NHeUZkTkgxT09WREhWODRuakk1dzU5aFZyT0JJZWE0alRDendFVHNlNWVRTnU5RTYwNU51MnE3U1dWSTZzTkVJdjQzQlpB?oc=5",
+  "source": "Wowtale",
+  "published": "2026-12-15T08:03:46+00:00",
+  "lang": "en",
+  "query": "Korean startup raises funding",
+  "en": "Logistics AI startup OliveLabs raises seed funding from Kakao Ventures and Bass Ventures",
+  "ko": "올리브랩스, 카카오벤처스 등에서 시드 투자",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-15T11:35:49.479807+00:00"
+ },
+ {
+  "title": "78리서치랩, 시리즈 A 투자 유치…AI 보안·CTEM 기술로 글로벌 시장 공략",
+  "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE16b3Mya29kd3pqSkF3aGFJSTJtV1ZaSWs0UWhfY29TeXlPeXQ2RGlIOVhaeDJBVVVrQUNMSmtGZkNTZ3NMWlFoVDV5VVYwaW9mdkUzTGtLYVNnSklQM0VaS0FKMjR5c01uR3VXdQ?oc=5",
+  "source": "데일리시큐",
+  "published": "2026-12-15T04:41:44+00:00",
+  "lang": "ko",
+  "query": "스타트업 투자 유치 시리즈",
+  "en": "78 Research Lab raises Series A to take AI security and CTEM tech global",
+  "ko": "78리서치랩, 시리즈 A 투자 유치",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "category": "funding",
+  "first_seen": "2026-12-15T11:35:49.479807+00:00"
+ },
+ {
+  "title": "Korean coffee chains step up U.S. expansion with local flavors",
+  "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5OaWstVFM0WndyQ1hvOEo1bkk5RzdYTU9lLVdrTGpjajY3QV9iRFlWYkc3QW5fSDB4X0RSeU5LVlpXUGxvRVZmemQyUXV1UTl4LVBuclVMVQ?oc=5",
+  "source": "매일경제",
+  "published": "2026-12-15T01:25:30+00:00",
+  "lang": "en",
+  "query": "Korean company US expansion",
+  "en": "Korean coffee chains step up U.S. expansion with local flavors",
+  "ko": "한국 커피 체인, 현지 맛으로 미국 확장 가속",
+  "sector_key": "retail",
+  "sector_label": "Retail",
+  "priority": "secondary",
+  "starred": false,
+  "category": "us_expansion",
+  "first_seen": "2026-12-15T11:35:49.479807+00:00"
  }
 ]
