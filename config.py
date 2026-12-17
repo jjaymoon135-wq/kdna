@@ -327,6 +327,10 @@ DEDUP_SIGNAL_SIMILARITY = 0.5
 RECENT_DAYS = 5
 RECENT_LIMIT = 80
 DEDUP_CROSSDAY_SIMILARITY = 0.4
+# Cards on the page are merged when they are the same story within MERGE_DAYS.
+# MERGE_WORD_OVERLAP (0-1) applies to older items: higher = fewer merges.
+MERGE_DAYS = 7
+MERGE_WORD_OVERLAP = 0.5
 
 # --------------------------------------------------------------------------
 # 6) BROADER INTAKE (optional extra sources — all fail safe if unavailable)

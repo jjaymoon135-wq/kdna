@@ -75,6 +75,13 @@ Open **`config.py`** on GitHub (click the file → pencil icon → edit → comm
 - Add anchor accounts your team tracks in `ANCHOR_COMPANIES`.
 The next morning's run uses your changes.
 
+## Checking why a story is missing
+
+Open **`logs/rejected.csv`** (kept 30 days). Each dropped headline has a reason:
+filtered out by the AI, similar to another headline, a repeat of a recent story,
+or over the daily limit. A headline that isn't there and isn't on the page was
+never picked up by the searches.
+
 ## Changing the delivery time
 
 Open **`.github/workflows/daily.yml`**, edit the `cron` line.

@@ -9,6 +9,7 @@
 
 import os
 import re
+import csv
 import sys
 import json
 import html
@@ -230,7 +231,7 @@ def similar(a, b, thresh):
     return inter / len(a | b) >= thresh
 
 
-def dedup(items):
+def dedup(items, rejected=None):
     """Collapse the same story told by many outlets. Keeps the newest copy of
     each distinct story, so broadening sources doesn't flood the page with
     near-identical headlines."""
@@ -243,11 +244,15 @@ def dedup(items):
     for it in items:
         g = title_trigrams(it["title"])
         if any(similar(g, kg, thresh) for kg in kept_grams):
+            if rejected is not None:
+                rejected.append(("similar headline", it))
             continue
         kept.append(it)
         kept_grams.append(g)
 
     capped = kept[: config.MAX_ITEMS_TO_JUDGE]
+    if rejected is not None:
+        rejected += [("over the daily limit", it) for it in kept[config.MAX_ITEMS_TO_JUDGE:]]
     print(f"  {len(capped)} items after dedup (from {len(items)})")
     return capped
 
@@ -377,11 +382,20 @@ translate it faithfully. Keep real facts, numbers and company names exactly. Add
 nothing not in the headline. Max ~16 words.
 - "ko": the same headline in natural Korean (translate if the source is English). \
 Max ~25 characters. Keep real facts; add nothing.
+- "us_site": true ONLY if the headline says this company has, is getting or is \
+actively planning a physical presence or legal entity in the United States (plant, \
+office, HQ, R&D center, warehouse, store, subsidiary, land, building, or entering \
+the US market with operations). false for funding rounds, IPOs, US listings, export \
+or supply contracts, trade shows and government support programs that name no such \
+presence.
+- "company": the main company's name in English, spelled the same way every time \
+for the same company. "" if the story is about a group of companies or no single one.
 
 Return STRICT JSON only — no prose, no markdown fences. Shape:
 {{"items":[{{"i":<original number>,"category":"<category key>",\
 "sector":"<sector key>","en":"<clean English headline>",\
-"ko":"<자연스러운 한국어 헤드라인>"}}]}}
+"ko":"<자연스러운 한국어 헤드라인>","us_site":<true|false>,\
+"company":"<company name>"}}]}}
 
 If nothing qualifies, return {{"items":[]}}.
 
@@ -513,6 +527,8 @@ def enrich(items, judged):
             "sector_label": sec["label"],
             "priority": sec["priority"],
             "starred": starred,
+            "company": str(j.get("company") or "").strip(),
+            **({"us_site": j["us_site"]} if isinstance(j.get("us_site"), bool) else {}),
         })
     return by_cat
 
@@ -520,15 +536,111 @@ def enrich(items, judged):
 # --------------------------------------------------------------------------
 # STEP 4 — RENDER
 # --------------------------------------------------------------------------
-def render_sections(signals):
-    """Render a flat list of signals into category sections (tech-first,
-    watchlist starred, secondary below a divider). Reused by every tab."""
+# Items saved before the AI reported "us_site" are judged by their wording.
+_US_WORDS = re.compile(r"\bU\.?S\.?(?![a-zA-Z])|\bUnited States\b|\bAmerica\b|미국")
+_SITE_WORDS = re.compile(
+    r"(?i)\b(plants?|factory|factories|offices?|headquarters|hq|subsidiar\w+|"
+    r"facility|facilities|campus|warehouse|logistics cent\w+|r&d cent\w+|hub|base|"
+    r"real estate|expan\w+|opens?|opening|enter\w*|entry)\b|법인|공장|사옥|지사|거점|진출|물류센터")
+
+
+def has_us_site(item):
+    """Does the story point to a US site or entity (the kind that needs space)?"""
+    if isinstance(item.get("us_site"), bool):
+        return item["us_site"]
+    blob = f'{item.get("title","")} {item.get("en","")}'
+    in_us = bool(_US_WORDS.search(blob)) or bool(market_labels(item))
+    return in_us and bool(_SITE_WORDS.search(blob))
+
+
+_STOP = set("a an and as at by for from in into of on or the to with its new us u s "
+            "korea korean south company firm firms startup announces".split())
+
+
+def _words(item):
+    text = (item.get("en") or item.get("title") or "").lower()
+    return {w.rstrip("s") for w in re.findall(r"[a-z0-9가-힣]+", text) if w not in _STOP}
+
+
+# Opening words that are not a company name
+_GENERIC = set("korea korean koreans south us the a an new k ai global startup startups "
+               "robot robotics semiconductor chip battery bio deeptech seoul busan daegu "
+               "incheon gyeonggi chungnam pohang kosdaq kospi nasdaq naver government "
+               "venture ventures investment vc humanoid physical fintech beauty tech "
+               "over three two four five first medical specialty".split())
+# Words too common to show that two headlines describe the same event
+_COMMON = set("ai raise secure invest investment fund funding won billion million series "
+              "round open store market file list listing kosdaq ipo review expand "
+              "expansion enter entry launch partner 1 2 3 4 5".split())
+
+
+def _lead_name(item):
+    """The company name an English headline usually opens with ('' if unclear).
+    'AI Korea' and 'AIKorea' give the same key."""
+    tokens = re.findall(r"[A-Za-z0-9&]+", item.get("en") or "")
+    if not tokens or not tokens[0][0].isupper():
+        return ""
+    first = tokens[0].lower()
+    if first == "ai" and len(tokens) > 1 and tokens[1].lower() == "korea":
+        return "aikorea"
+    if first in _GENERIC or len(first) < 4:
+        return ""
+    return first
+
+
+def _day(item):
+    try:
+        d = datetime.fromisoformat(item.get("published") or item.get("first_seen") or "")
+    except ValueError:
+        return None
+    return d.date()
+
+
+def same_story(a, b):
+    """True if two saved items report the same company's same event."""
+    da, db = _day(a), _day(b)
+    if da and db and abs((da - db).days) > getattr(config, "MERGE_DAYS", 7):
+        return False
+    ca, cb = _squash(a.get("company", "")), _squash(b.get("company", ""))
+    if ca and cb:
+        # one company can have two events in a week: ask for a telling word too
+        own = _words({"en": a.get("company", "")}) | {ca}
+        return (ca == cb and bool(_words(a) & _words(b) - _COMMON - own)
+                and (a.get("category") == b.get("category")
+                     or (has_us_site(a) and has_us_site(b))))
+    name = _lead_name(a)
+    wa, wb = _words(a), _words(b)
+    if name and name == _lead_name(b) and a.get("category") == b.get("category"):
+        # same opening name is not enough: two more telling words must match
+        if len({w for w in wa & wb if w != name and w not in _COMMON}) >= 2:
+            return True
+    if wa and wb and len(wa & wb) / len(wa | wb) >= getattr(config, "MERGE_WORD_OVERLAP", 0.5):
+        return True
+    return similar(title_trigrams(a.get("en", "")), title_trigrams(b.get("en", "")),
+                   getattr(config, "DEDUP_SIGNAL_SIMILARITY", 0.5))
+
+
+def merge_stories(signals):
+    """One card per story; the other outlets are listed on it. Display only:
+    the archive keeps every item."""
+    out = []
+    for s in sorted(signals, key=lambda x: x.get("published") or "", reverse=True):
+        for kept in out:
+            if same_story(kept, s):
+                kept["also"].append(s.get("source", ""))
+                kept["starred"] = kept.get("starred") or s.get("starred")
+                break
+        else:
+            out.append({**s, "also": []})
+    return out
+
+
+def render_categories(rows_in):
+    """Category sections (tech-first, watchlist starred, secondary below a divider)."""
     by_cat = {c["key"]: [] for c in config.CATEGORIES}
-    for s in signals:
+    for s in rows_in:
         cat = s.get("category", "other")
-        if cat not in by_cat:
-            cat = "other"
-        by_cat[cat].append(s)
+        by_cat[cat if cat in by_cat else "other"].append(s)
 
     sections = []
     for c in config.CATEGORIES:
@@ -555,7 +667,22 @@ def render_sections(signals):
               <span class="count">{len(rows)}</span></h2>
           <div class="cards">{inner}</div>
         </section>""")
-    return "\n".join(sections) if sections else EMPTY_STATE
+    return "\n".join(sections)
+
+
+def render_sections(signals):
+    """Returns (upper, lower, card_count): US site stories first, the rest below."""
+    merged = merge_stories(signals)
+    if not merged:
+        return EMPTY_STATE, "", 0
+    upper = render_categories([m for m in merged if has_us_site(m)])
+    lower = render_categories([m for m in merged if not has_us_site(m)])
+    if not upper:
+        upper = '<div class="dart-unavail">No US site news in this window.</div>'
+    if lower:
+        lower = ('<div class="lower"><div class="lower-head">Lower priority: no US site '
+                 'or entity mentioned</div>' + lower + '</div>')
+    return upper, lower, len(merged)
 
 
 def month_bucket(item):
@@ -712,9 +839,10 @@ def render_html(archive, dart_data=None, top_signals=None):
             months.setdefault(mk, []).append(a)
     month_order = sorted(months.keys(), reverse=True)
 
-    # Latest panel = [Top Signals] + news sections + [DART filings]
-    latest_html = render_top_signals(top_signals) + render_sections(latest) \
-        + render_dart_section(dart_data)
+    # Latest panel = [Top Signals] + US site news + [DART filings] + everything else
+    upper, lower, latest_count = render_sections(latest)
+    latest_html = render_top_signals(top_signals) + upper \
+        + render_dart_section(dart_data) + lower
 
     # Build tab buttons + panels
     tabs = ['<button class="tab active" data-panel="latest">Latest</button>']
@@ -722,9 +850,10 @@ def render_html(archive, dart_data=None, top_signals=None):
     for mk in month_order:
         label = datetime.strptime(mk, "%Y-%m").strftime("%b %Y")
         pid = "m" + mk.replace("-", "")
+        upper, lower, count = render_sections(months[mk])
         tabs.append(f'<button class="tab" data-panel="{pid}">{html.escape(label)}'
-                    f'<span class="tab-count">{len(months[mk])}</span></button>')
-        panels.append(f'<div class="panel" id="panel-{pid}">{render_sections(months[mk])}</div>')
+                    f'<span class="tab-count">{count}</span></button>')
+        panels.append(f'<div class="panel" id="panel-{pid}">{upper}{lower}</div>')
 
     mkbar = ""
     if getattr(config, "MARKETS", []):
@@ -734,7 +863,7 @@ def render_html(archive, dart_data=None, top_signals=None):
 
     return PAGE.format(
         date=html.escape(date_str),
-        latest_count=len(latest),
+        latest_count=latest_count,
         total=len(archive),
         generated=now_local.strftime("%-I:%M %p %Z"),
         mkbar=mkbar,
@@ -795,6 +924,8 @@ def render_card(r):
     cls = "card secondary" if is_secondary else "card"
     badge_cls = "badge muted" if is_secondary else "badge"
     ko_line = f'<div class="ko">{ko}</div>' if ko else ""
+    also = r.get("also") or []
+    also_el = f'<span class="when">+{len(also)} more</span>' if also else ""
     badge = f'<span class="{badge_cls}">{sector}</span>' if sector else ""
     when_el = f'<span class="when">{when}</span>' if when else ""
     star = '<span class="star">★</span>' if r.get("starred") else ""
@@ -806,7 +937,7 @@ def render_card(r):
       <a class="{card_cls}" data-mk="{mk_attr}" href="{link}" target="_blank" rel="noopener">
         <div class="row">{star}{badge}{mk_chips}<span class="en">{en}</span></div>
         {ko_line}
-        <div class="meta"><span class="src">{source}</span>{when_el}<span class="head">{title}</span></div>
+        <div class="meta"><span class="src">{source}</span>{when_el}{also_el}<span class="head">{title}</span></div>
       </a>"""
 
 
@@ -971,7 +1102,9 @@ PAGE = """<!DOCTYPE html>
     border: 1px solid var(--line); background: transparent; color: var(--muted);
     cursor: pointer; }}
   .mkbtn.on {{ color: #fff; background: var(--accent); border-color: var(--accent); }}
-  .card.hide, section.cat.hide {{ display: none; }}
+  .card.hide, section.cat.hide, .lower.hide {{ display: none; }}
+  .lower {{ margin-top: 56px; border-top: 2px solid var(--line); }}
+  .lower-head {{ margin-top: 12px; font-size: 12px; color: var(--muted); }}
   @media (prefers-color-scheme: dark) {{ .mk {{ color:#f0c878; background:#3a2f17; }} }}
 
   @media (max-width: 480px) {{
@@ -1022,6 +1155,9 @@ PAGE = """<!DOCTYPE html>
           var any = s.querySelector('.card:not(.hide)');
           s.classList.toggle('hide', !any);
         }});
+        document.querySelectorAll('.lower').forEach(function (l) {{
+          l.classList.toggle('hide', !l.querySelector('.card:not(.hide)'));
+        }});
       }}
       document.querySelectorAll('.mkbtn').forEach(function (b) {{
         b.addEventListener('click', function () {{
@@ -1056,7 +1192,40 @@ PAGE = """<!DOCTYPE html>
 # --------------------------------------------------------------------------
 # MAIN
 # --------------------------------------------------------------------------
-def process(items, seen, recent=None):
+REJECTED_PATH = "logs/rejected.csv"
+REJECTED_KEEP_DAYS = 30
+REJECTED_FIELDS = ["date", "reason", "title", "source", "link"]
+
+
+def save_rejected(rows):
+    """Append today's dropped headlines, so a missed story can be traced."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=REJECTED_KEEP_DAYS)).strftime("%Y-%m-%d")
+    try:
+        with open(REJECTED_PATH, encoding="utf-8-sig", newline="") as f:
+            old = [r for r in csv.DictReader(f) if r.get("date", "") >= cutoff]
+    except FileNotFoundError:
+        old = []
+    logged = {(r["reason"], r["link"], r["title"]) for r in old}
+    for reason, it in rows:
+        title = it.get("title", "")
+        if title[:1] in "=+-@":              # keep Excel from running it as a formula
+            title = "'" + title
+        key = (reason, it.get("link", ""), title)
+        if key in logged:
+            continue
+        logged.add(key)
+        old.append({"date": today, "reason": reason, "title": title,
+                    "source": it.get("source", ""), "link": it.get("link", "")})
+    os.makedirs("logs", exist_ok=True)
+    with open(REJECTED_PATH, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=REJECTED_FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(old)
+    return len(old)
+
+
+def process(items, seen, recent=None, rejected=None):
     """Judge items in chunks so the AI's output never truncates on heavy days,
     then merge every chunk into one categorized result.
 
@@ -1080,6 +1249,10 @@ def process(items, seen, recent=None):
         for it in chunk:
             seen[signal_key(it)] = today
         part = enrich(chunk, result)          # indices are local to this chunk
+        if rejected is not None:
+            kept = {signal_key(r) for rows in part.values() for r in rows}
+            rejected += [("AI filtered out", it) for it in chunk
+                         if signal_key(it) not in kept]
         for k, v in part.items():
             by_cat[k].extend(v)
     if failed:
@@ -1172,15 +1345,20 @@ def main():
     raw = fetch_all()
     fresh = [it for it in raw if signal_key(it) not in known]
     print(f"  {len(fresh)} of {len(raw)} raw items are new since last run")
-    items = dedup(fresh)
+    rejected = []
+    items = dedup(fresh, rejected)
 
     recent = recent_for_prompt(archive)
     print(f"  showing the AI {len(recent)} recent stories to avoid repeats")
-    by_cat = process(items, seen, recent)
-    todays = flatten(by_cat)
-    todays = dedup_signals(todays)
+    by_cat = process(items, seen, recent, rejected)
+    judged_kept = flatten(by_cat)
+    todays = dedup_signals(judged_kept)
     n_before = len(todays)
     todays = drop_repeats(todays, archive)
+    final = {signal_key(t) for t in todays}
+    rejected += [("repeat of a recent story", it) for it in judged_kept
+                 if signal_key(it) not in final]
+    print(f"  rejected log: {save_rejected(rejected)} headlines in {REJECTED_PATH}")
     print(f"  kept {len(todays)} signals after AI filter + story-dedup "
           f"({n_before - len(todays)} repeats of recent stories dropped)")
 
