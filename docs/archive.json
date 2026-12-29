@@ -28808,5 +28808,41 @@
   "us_site": false,
   "category": "funding",
   "first_seen": "2026-12-29T13:40:26.531485+00:00"
+ },
+ {
+  "title": "“한국산 꼬리표 떼려 공장까지 통째로 옮겼지만”…세아베스틸지주, 美 텍사스 ‘배수진’의 명암",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzemRTUHhvYktpRndJNWIybGxmSWlaeGF6VXpBYldmMkpXVWY5VVQ4cG1HM1hpNzY2cW5TWmp2RkxXa3lZcUdjZlEzOVRjWDZqaVJpa0lWYzZqZEpSaWRNNW9wc1dYWVpwdklRZWl3aw?oc=5",
+  "source": "뉴스퀘스트",
+  "published": "2026-12-29T07:26:24+00:00",
+  "lang": "ko",
+  "query": "부품사 미국 공장",
+  "en": "Seah Besteel Holdings Moves Whole Factory to Texas to Shed Korean Label",
+  "ko": "세아베스틸지주, 미국 텍사스 공장 이전",
+  "sector_key": "industrial",
+  "sector_label": "Industrial",
+  "priority": "primary",
+  "starred": false,
+  "company": "Seah Besteel Holdings",
+  "us_site": true,
+  "category": "supplier",
+  "first_seen": "2026-12-29T21:22:10.806023+00:00"
+ },
+ {
+  "title": "네이버 D2SF, 피지컬 AI 데이터·업무 자동화 스타트업 2곳 투자",
+  "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1fX21IQ0hYYkljcUM0MFlyay1tWGVOb1pmdnMwZXM3Z2k1dDhLWndnV3RnMW56UkpUdTNtRzB5SHB5djhSM3NUNmNudllEZWNKWFlxbkJNbHk1TnppeGhPVDR6bzRoV1E3LUHSAW5BVV95cUxOSjNKZm1ZZVAtUGxzNUhYMTJ1emJ2SzIzNW9vTXJPZTlSbEVNaTBVcl9qS0RXcl81eG1nRklwVXRNTkV1M2o0aHpsakFCN1BlTWhadmFhZUJJaGNuV2ZhcThuUnRMLTZvTjZ6SC04UQ?oc=5",
+  "source": "파이낸셜투데이",
+  "published": "2026-12-29T07:14:21+00:00",
+  "lang": "ko",
+  "query": "AI 스타트업 시리즈 투자",
+  "en": "Naver D2SF Invests in Two Physical AI Data and Work Automation Startups",
+  "ko": "네이버 D2SF, 피지컬 AI 스타트업 2곳 투자",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "company": "",
+  "us_site": false,
+  "category": "funding",
+  "first_seen": "2026-12-29T21:22:10.806023+00:00"
  }
 ]
