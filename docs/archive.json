@@ -29114,5 +29114,41 @@
   "us_site": true,
   "category": "us_expansion",
   "first_seen": "2026-12-31T13:14:41.429138+00:00"
+ },
+ {
+  "title": "노티커스 로보틱스, 250만 달러 규모 전환사채를 시리즈C 우선주로 교환",
+  "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1keUNKSlc3SmpENnJXOXc0QjFad0hvSmk2b1hneEtIQ3V6X2l5TzlaaFR5VmNqSVRYci0tZmp0OEROZGtnMGJGbDl1VXNmMGh0ZGxBMm1kQXdMZmNaMFR0ZGxsTWhhd2tENXFCdzA1azZJTU0?oc=5",
+  "source": "데이터투자",
+  "published": "2026-12-31T13:30:14+00:00",
+  "lang": "ko",
+  "query": "로보틱스 투자",
+  "en": "Noticus Robotics Converts $2.5M Convertible Bond into Series C Preferred Shares",
+  "ko": "노티커스 로보틱스, 전환사채 시리즈C 우선주로 교환",
+  "sector_key": "robotics",
+  "sector_label": "Robotics",
+  "priority": "primary",
+  "starred": false,
+  "company": "Noticus Robotics",
+  "us_site": false,
+  "category": "funding",
+  "first_seen": "2026-12-31T21:00:46.614538+00:00"
+ },
+ {
+  "title": "기업용 AI 에이전트 만드는 브레인크루, 25억원 시리즈A 투자 유치",
+  "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBMdlI4cUc2UFpta2JJcGhGOUNHZ2h2T04tZV9GV3BjczNnMExVSnhXWFRDSXFKejJCSkhPSS0tMWpyMEVhY0hvaQ?oc=5",
+  "source": "플래텀(Platum)",
+  "published": "2026-12-31T12:48:58+00:00",
+  "lang": "ko",
+  "query": "스타트업 투자 유치 시리즈",
+  "en": "Enterprise AI Agent Startup Brain Crew Raises KRW 2.5B Series A",
+  "ko": "기업용 AI 에이전트 브레인크루, 25억원 시리즈A 유치",
+  "sector_key": "ai",
+  "sector_label": "AI",
+  "priority": "primary",
+  "starred": false,
+  "company": "Brain Crew",
+  "us_site": false,
+  "category": "funding",
+  "first_seen": "2026-12-31T21:00:46.614538+00:00"
  }
 ]
