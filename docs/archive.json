@@ -29168,5 +29168,41 @@
   "us_site": false,
   "category": "ipo",
   "first_seen": "2027-01-01T13:46:36.443746+00:00"
+ },
+ {
+  "title": "'고교 자퇴' 20대 여성 창업가, '로봇 촉각'으로 45억 투자 받았다",
+  "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ydjJXMVl1b2tnckJXdjlkbmw2SnZoM3Z1NWpLRHZ0bWdDV0RuNlM0QVc1OFAzVDFlc2syLTh2NUh3Ul9zakswaktnbnZ5RnJnRm41dW9xdlhXQ0NzbkZRWHVjV0RyYTdsaFHSAW9BVV95cUxQbnBnUllYZll6ZU9GaXBnNzQydEo3NFp4aUlDcDdZVEpzMkJ6Wng4TE9vXzVwbjg0Q0tZeDNtTjZzXzBVVF92anA2QmJYVnJwUDluaV9TNkFMc0x1bElSUjhQWjFGUXhRU2JjQWd3Sm8?oc=5",
+  "source": "머니투데이",
+  "published": "2027-01-01T20:00:00+00:00",
+  "lang": "ko",
+  "query": "로봇 스타트업 투자 유치",
+  "en": "Female Founder Who Quit High School Raises KRW 4.5B for Robot Tactile Tech",
+  "ko": "고교 자퇴 20대 창업가, 로봇 촉각 기술로 45억 투자",
+  "sector_key": "robotics",
+  "sector_label": "Robotics",
+  "priority": "primary",
+  "starred": false,
+  "company": "",
+  "us_site": false,
+  "category": "funding",
+  "first_seen": "2027-01-01T21:26:39.284884+00:00"
+ },
+ {
+  "title": "Korean Skincare Brand fromnature Opens Official U.S. TikTok Shop",
+  "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNM3ZxRXQzYURsM3EwZk4xc3FpZVI3Sjdvb0pGV0ZQM2ZLSzFOSDE5Vlo2NTB1NWdENEZKVnhkVzE5My0zNWFkXzBPSEtWSlAyYk5KSFlERGVPN1JNMTVaUEM1WWpJZXR1bXlSaEFQcHBLSWNQb1RnSTBQdWhpQ0xhZkp6WGVqQVVuTERicDRZQmlSMG5FZW4zV0N5NUdzNUs3Smk4TlMyQlVWZ1dreUZF?oc=5",
+  "source": "Beauty Packaging",
+  "published": "2027-01-01T13:46:00+00:00",
+  "lang": "en",
+  "query": "Korean beauty brand US expansion",
+  "en": "Korean Skincare Brand fromnature Opens Official U.S. TikTok Shop",
+  "ko": "프롬네이처, 미국 틱톡샵 공식 오픈",
+  "sector_key": "beauty",
+  "sector_label": "Beauty",
+  "priority": "secondary",
+  "starred": false,
+  "company": "fromnature",
+  "us_site": false,
+  "category": "us_expansion",
+  "first_seen": "2027-01-01T21:26:39.284884+00:00"
  }
 ]
